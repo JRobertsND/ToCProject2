@@ -1,6 +1,6 @@
 import csv
 import sys
-from collections import defaultdict, deque
+from collections import defaultdict
 
 class Turing:
     def __init__(self, name, states, input_alphabet, tape_alphabet, start, accept, reject, transitions):
@@ -24,9 +24,9 @@ class Configuration:
 
 def main():
     input_string = ""
-    depth = 10
+    depth = 100
 
-    filename = "input.csv"
+    filename = "input/a_plus.csv"
 
     args = sys.argv[1:]
     if args and not args[0].startswith("--"):
@@ -51,7 +51,6 @@ def main():
         turing.accept = next(csv_read)[0]
         turing.reject = next(csv_read)[0]
         turing.transitions = defaultdict(list)
-        print(f'{turing.input_alphabet}')
 
 
         for row in csv_read:
@@ -89,7 +88,7 @@ def bfs(turing, config_tree, input_string, depth):
     status = 0
     found_accept = None
 
-    deepest_config = config_tree[0][0] #CHANGED
+    deepest_config = config_tree[0][0]
 
     while curr_depth < depth and config_tree[curr_depth]:
         
